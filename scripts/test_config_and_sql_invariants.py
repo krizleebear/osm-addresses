@@ -357,8 +357,55 @@ class TestRoadsSqlInvariants(unittest.TestCase):
         self.sql_content = read_file(sql_path)
 
     def test_roads_sql_selects_expected_columns(self):
-        for col in ("osm_id", "osm_type", "name", "highway", "oneway", "service", "bbox_minx", "bbox_miny", "bbox_maxx", "bbox_maxy", "geometry"):
+        for col in ("osm_id", "osm_type", "name", "alt_names", "highway", "oneway", "service", "bbox_minx", "bbox_miny", "bbox_maxx", "bbox_maxy", "geometry"):
             self.assertIn(col, self.sql_content, f"export_roads.sql must project '{col}' column")
+
+    def test_roads_sql_defines_alt_names_macros(self):
+        for macro_name in ("hstore_to_map", "extract_alt_names"):
+            self.assertIn(
+                f"MACRO {macro_name}",
+                self.sql_content,
+                f"export_roads.sql must define MACRO {macro_name}",
+            )
+
+    def test_roads_macros_duckdb_execution(self):
+        import json
+        import shutil
+        import subprocess
+
+        if not shutil.which("duckdb"):
+            self.skipTest("duckdb CLI not available on host")
+
+        macro_sql_chunk = self.sql_content.split("COPY (")[0]
+        macro_sql = "\n".join(
+            line for line in macro_sql_chunk.splitlines()
+            if not line.strip().startswith("LOAD spatial")
+        )
+
+        test_query = f"""
+        {macro_sql}
+
+        SELECT
+            extract_alt_names(hstore_to_map('"alt_name"=>"Kudamm","short_name"=>"Ku''damm","name:en"=>"Kurfuerstendamm","lanes"=>"3"')) AS kudamm_alts,
+            extract_alt_names(hstore_to_map('"lanes"=>"2","surface"=>"asphalt"')) AS no_alts,
+            extract_alt_names(hstore_to_map(NULL)) AS null_alts;
+        """
+        proc = subprocess.run(
+            ["duckdb", "-dark-mode", "-no-stdin", "-json", "-c", test_query],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        rows = json.loads(proc.stdout)
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        kudamm_alts = row["kudamm_alts"]
+        self.assertEqual(kudamm_alts.get("alt_name"), "Kudamm")
+        self.assertEqual(kudamm_alts.get("short_name"), "Ku'damm")
+        self.assertEqual(kudamm_alts.get("en"), "Kurfuerstendamm")
+        self.assertNotIn("lanes", kudamm_alts)
+        self.assertIsNone(row["no_alts"])
+        self.assertIsNone(row["null_alts"])
 
     def test_roads_sql_includes_named_pedestrian_and_delivery(self):
         self.assertIn("highway = 'pedestrian'", self.sql_content, "export_roads.sql must handle highway = 'pedestrian'")
