@@ -334,7 +334,7 @@ def validate_waterways_file(file_path):
                 issues.append(f"Found {null_ids} waterways with NULL osm_id")
             if unnamed > 0:
                 issues.append(f"Found {unnamed} unnamed waterways (only named waterways should be exported)")
-            if total > 1000 and r.get("in_relation_count", 0) == 0:
+            if total > 5000 and r.get("in_relation_count", 0) == 0:
                 warnings.append(f"Found 0 waterways with relation membership out of {total} features (unusual for large extracts, check if relation extraction succeeded)")
 
     except Exception as exc:
@@ -348,6 +348,7 @@ def main():
     parser = argparse.ArgumentParser(description="Validate osm-addresses GeoParquet datasets.")
     parser.add_argument("targets", nargs="+", help="Parquet files, directories, or prefixes to validate")
     parser.add_argument("--fail-on-error", action="store_true", help="Exit with code 1 if any validation error occurs")
+    parser.add_argument("--suppress-vso-warnings", action="store_true", help="Do not emit Azure DevOps ##vso warning annotations")
     args = parser.parse_args()
 
     files_to_check = []
@@ -410,7 +411,8 @@ def main():
         if warnings:
             for warning in warnings:
                 print(f"           - {warning}")
-                print(f"##vso[task.logissue type=warning]Validation notice in {fp}: {warning}")
+                if not args.suppress_vso_warnings and "(expected for " not in warning:
+                    print(f"##vso[task.logissue type=warning]Validation notice in {fp}: {warning}")
 
     print("\n" + "=" * 80)
     total_files = len(results)

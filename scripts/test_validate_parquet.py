@@ -158,15 +158,15 @@ class TestValidateParquet(unittest.TestCase):
         mock_cols.return_value = typed_columns(WATERWAY_REQUIRED_COLUMNS)
         mock_meta.return_value = list(REQUIRED_METADATA_KEYS)
         mock_query.return_value = [{
-            "total_rows": 1500,
+            "total_rows": 6000,
             "null_id_count": 0,
             "min_osm_id": 100,
             "max_osm_id": 200,
             "unnamed_count": 0,
-            "valid_waterway_count": 1500,
+            "valid_waterway_count": 6000,
             "in_relation_count": 0,
             "with_alt_names_count": 0,
-            "with_tags_count": 1500,
+            "with_tags_count": 6000,
         }]
 
         res = validate_waterways_file("DE_germany.waterways.parquet")

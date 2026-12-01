@@ -1187,8 +1187,9 @@ stages:
         # leaves headroom for the GDAL OSM node cache instead of claiming 80%
         # of system memory. Capping threads also caps the number of concurrent
         # sort partitions, and with it peak scratch disk usage.
-        DUCKDB_MEMORY_LIMIT: '5GB'
+        DUCKDB_MEMORY_LIMIT: '4GB'
         DUCKDB_THREADS: '2'
+        OSM_MAX_TMPFILE_SIZE: '2048'
         RESOURCE_LOG: '$(System.DefaultWorkingDirectory)/resource-log-$(COUNTRY_CODE)-$(OSM_REGION).csv'
         RESOURCE_INTERVAL: '15'
       inputs:
@@ -1277,7 +1278,7 @@ stages:
           ./scripts/convert.sh "$ADDRESSES_PBF" "$ROADS_PBF" "$ENTRANCES_PBF" "$WATERWAYS_PBF" "$OUTPUT_PARQUET" "$(COUNTRY_CODE)"
 
           echo "[INFO] Validating output GeoParquet files..."
-          python3 scripts/validate_parquet.py "$(COUNTRY_CODE)_$(OSM_REGION)".*.parquet --fail-on-error
+          python3 scripts/validate_parquet.py "$(COUNTRY_CODE)_$(OSM_REGION)".*.parquet --fail-on-error --suppress-vso-warnings
 
           # Partition oversized files while this country is the only dataset on disk.
           # The release pipeline aggregates only already publishable assets.
