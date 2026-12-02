@@ -45,6 +45,7 @@ COPY (
         'schema': 'https://github.com/krizleebear/osm-addresses',
         'schema_url': 'https://github.com/krizleebear/osm-addresses',
         'compiler': 'osm-addresses (https://github.com/krizleebear/osm-addresses)',
+        'compiler_version': '__COMPILER_VERSION__',
         'country_code': '__COUNTRY_CODE__',
         'exported_at': '__EXPORTED_AT__',
         'osm_data_timestamp': '__OSM_DATA_TIMESTAMP__'

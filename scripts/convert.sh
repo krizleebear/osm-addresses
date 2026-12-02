@@ -292,6 +292,15 @@ get_pbf_timestamp() {
 }
 
 OSM_DATA_TIMESTAMP="${OSM_DATA_TIMESTAMP:-$(get_pbf_timestamp "$ADDRESSES_PBF")}"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+if [ -z "${COMPILER_VERSION:-}" ]; then
+    if [ -n "${BUILD_SOURCEVERSION:-}" ]; then
+        COMPILER_VERSION="${BUILD_SOURCEVERSION:0:7}"
+    else
+        COMPILER_VERSION="$(git -C "$REPO_ROOT" rev-parse --short HEAD 2>/dev/null || echo 'unknown')"
+    fi
+fi
+echo "[INFO] Compiler Ver  : ${COMPILER_VERSION}"
 
 export_layer() {
     local SQL_TEMPLATE="$1"
@@ -321,6 +330,7 @@ export_layer() {
         -e "s|__COUNTRY_CODE__|${COUNTRY_CODE}|g" \
         -e "s|__EXPORTED_AT__|${EXPORTED_AT}|g" \
         -e "s|__OSM_DATA_TIMESTAMP__|${OSM_DATA_TIMESTAMP}|g" \
+        -e "s|__COMPILER_VERSION__|${COMPILER_VERSION}|g" \
         -e "s|__OSMCONF__|${OSMCONF}|g" \
         -e "s|__WATERWAYS_RELS_JSON__|${WATERWAYS_RELS_JSON_ARG}|g" \
         "$SQL_TEMPLATE" >> "$TMP_SQL"

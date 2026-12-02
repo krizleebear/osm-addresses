@@ -124,6 +124,14 @@ class TestSqlTemplatesMetadata(unittest.TestCase):
             "convert.sh must substitute __OSM_DATA_TIMESTAMP__ placeholder",
         )
 
+    def test_convert_sh_substitutes_compiler_version(self):
+        content = read_file(CONVERT_SH)
+        self.assertIn(
+            "__COMPILER_VERSION__",
+            content,
+            "convert.sh must substitute __COMPILER_VERSION__ placeholder",
+        )
+
     def test_convert_sh_substitutes_waterways_rels_json(self):
         content = read_file(CONVERT_SH)
         self.assertIn(

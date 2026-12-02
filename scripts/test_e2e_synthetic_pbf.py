@@ -180,6 +180,7 @@ class TestSyntheticPbfEndToEnd(unittest.TestCase):
 
             env = os.environ.copy()
             env["WORK_TMP_DIR"] = os.path.join(tmpdir, "work_tmp")
+            env["COMPILER_VERSION"] = "deadbeef"
             subprocess.run(
                 [CONVERT_SH, addr_pbf, roads_pbf, entr_pbf, water_pbf, addr_pq, "DE"],
                 check=True,
@@ -196,6 +197,23 @@ class TestSyntheticPbfEndToEnd(unittest.TestCase):
                 text=True,
             )
             self.assertIn("4 file(s) checked, 0 error(s)", val_proc.stdout)
+
+            # Verify compiler_version is embedded in Parquet KV_METADATA
+            meta_rows = json.loads(
+                subprocess.check_output(
+                    [
+                        "duckdb",
+                        "-dark-mode",
+                        "-no-stdin",
+                        "-json",
+                        "-c",
+                        f"SELECT decode(value)::VARCHAR AS val FROM parquet_kv_metadata('{roads_pq}') WHERE decode(key)::VARCHAR = 'compiler_version';",
+                    ],
+                    text=True,
+                )
+            )
+            self.assertEqual(len(meta_rows), 1)
+            self.assertEqual(meta_rows[0]["val"], "deadbeef")
 
             # Verify roads alt_names & wikidata
             roads_rows = json.loads(

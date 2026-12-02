@@ -38,6 +38,7 @@ REQUIRED_METADATA_KEYS = [
     "schema",
     "schema_url",
     "compiler",
+    "compiler_version",
     "country_code",
     "exported_at",
     "osm_data_timestamp",
