@@ -217,6 +217,14 @@ class TestOsmconfConfiguration(unittest.TestCase):
         attributes = [a.strip() for a in self.config.get("lines", "attributes").split(",")]
         self.assertIn("delivery", attributes, "osmconf.ini [lines] must expose 'delivery' attribute")
 
+    def test_lines_enables_wikidata(self):
+        self.assertTrue(
+            self.config.has_section("lines"),
+            "osmconf.ini must have a [lines] section",
+        )
+        attributes = [a.strip() for a in self.config.get("lines", "attributes").split(",")]
+        self.assertIn("wikidata", attributes, "osmconf.ini [lines] must expose 'wikidata' attribute")
+
     def test_lines_enables_other_tags(self):
         self.assertTrue(
             self.config.has_section("lines"),
@@ -357,7 +365,7 @@ class TestRoadsSqlInvariants(unittest.TestCase):
         self.sql_content = read_file(sql_path)
 
     def test_roads_sql_selects_expected_columns(self):
-        for col in ("osm_id", "osm_type", "name", "alt_names", "highway", "oneway", "service", "bbox_minx", "bbox_miny", "bbox_maxx", "bbox_maxy", "geometry"):
+        for col in ("osm_id", "osm_type", "name", "alt_names", "highway", "oneway", "service", "wikidata", "bbox_minx", "bbox_miny", "bbox_maxx", "bbox_maxy", "geometry"):
             self.assertIn(col, self.sql_content, f"export_roads.sql must project '{col}' column")
 
     def test_roads_sql_defines_alt_names_macros(self):

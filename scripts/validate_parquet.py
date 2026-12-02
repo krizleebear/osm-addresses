@@ -44,7 +44,7 @@ REQUIRED_METADATA_KEYS = [
 ]
 
 ADDRESS_REQUIRED_COLUMNS = ["osm_id", "osm_type", "number", "street", "lon", "lat", "geometry"]
-ROAD_REQUIRED_COLUMNS = ["osm_id", "osm_type", "alt_names", "highway", "bbox_minx", "bbox_miny", "bbox_maxx", "bbox_maxy", "geometry"]
+ROAD_REQUIRED_COLUMNS = ["osm_id", "osm_type", "alt_names", "highway", "wikidata", "bbox_minx", "bbox_miny", "bbox_maxx", "bbox_maxy", "geometry"]
 ENTRANCE_REQUIRED_COLUMNS = ["osm_id", "osm_type", "lon", "lat", "geometry"]
 WATERWAY_REQUIRED_COLUMNS = [
     "osm_id",
@@ -210,7 +210,8 @@ def validate_roads_file(file_path):
             min(osm_id) AS min_osm_id,
             max(osm_id) AS max_osm_id,
             count(*) FILTER (WHERE name IS NOT NULL) AS named_roads_count,
-            count(*) FILTER (WHERE alt_names IS NOT NULL) AS with_alt_names_count
+            count(*) FILTER (WHERE alt_names IS NOT NULL) AS with_alt_names_count,
+            count(*) FILTER (WHERE wikidata IS NOT NULL) AS with_wikidata_count
         FROM read_parquet('{file_path}');
         """
         rows = run_duckdb_query(sql)

@@ -56,8 +56,9 @@ COPY (
             WHEN oneway IN ('no', '0', 'false') THEN 'no'
             ELSE NULL
         END                    AS oneway,
-        service                AS service,
-        ST_XMin(geom)          AS bbox_minx,
+        service                                       AS service,
+        wikidata                                      AS wikidata,
+        ST_XMin(geom)                                 AS bbox_minx,
         ST_YMin(geom)          AS bbox_miny,
         ST_XMax(geom)          AS bbox_maxx,
         ST_YMax(geom)          AS bbox_maxy,
