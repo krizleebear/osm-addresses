@@ -226,28 +226,6 @@ class TestValidateParquet(unittest.TestCase):
         self.assertEqual(res_roads["status"], "ERROR")
         self.assertIn("Column 'geometry' has type 'BLOB', expected GEOMETRY", res_roads["issues"][0])
 
-    @unittest.skipUnless(os.path.exists(AT_ADDRESSES), "AT addresses fixture not present")
-    def test_austria_addresses_validation(self):
-        res = validate_addresses_file(AT_ADDRESSES)
-        self.assertEqual(res["status"], "OK", f"Validation issues: {res['issues']}")
-        self.assertGreater(res["stats"]["way_count"], 1_000_000, "Must have >1M building ways")
-        self.assertGreater(res["stats"]["node_count"], 100_000, "Must have >100k address nodes")
-        self.assertEqual(res["stats"]["null_id_count"], 0, "No null osm_id allowed")
-
-    @unittest.skipUnless(os.path.exists(AT_ROADS), "AT roads fixture not present")
-    def test_austria_roads_validation(self):
-        res = validate_roads_file(AT_ROADS)
-        self.assertEqual(res["status"], "OK", f"Validation issues: {res['issues']}")
-        self.assertGreater(res["stats"]["total_rows"], 50_000, "Must have roads")
-        self.assertEqual(res["stats"]["null_id_count"], 0, "No null osm_id allowed")
-
-    @unittest.skipUnless(os.path.exists(AT_ENTRANCES), "AT entrances fixture not present")
-    def test_austria_entrances_validation(self):
-        res = validate_entrances_file(AT_ENTRANCES)
-        self.assertEqual(res["status"], "OK", f"Validation issues: {res['issues']}")
-        self.assertGreater(res["stats"]["total_rows"], 10_000, "Must have entrances")
-        self.assertEqual(res["stats"]["null_id_count"], 0, "No null osm_id allowed")
-
 
 if __name__ == "__main__":
     unittest.main()

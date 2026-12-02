@@ -45,7 +45,8 @@ def parse_opl_stream(input_stream):
     # way_id -> (rank_tuple, record_dict)
     ways_map = {}
 
-    for line in input_stream:
+    for raw_line in input_stream:
+        line = raw_line.rstrip("\r\n")
         if not line or line[0] != "r":
             continue
 
