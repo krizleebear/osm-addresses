@@ -45,7 +45,10 @@ COPY (
         CAST(osm_id AS BIGINT)                       AS osm_id,
         'way'                                         AS osm_type,
         name                                          AS name,
-        extract_alt_names(hstore_to_map(other_tags))  AS alt_names,
+        CASE
+            WHEN other_tags IS NULL OR other_tags NOT LIKE '%name%' THEN CAST(NULL AS MAP(VARCHAR, VARCHAR))
+            ELSE extract_alt_names(hstore_to_map(other_tags))
+        END                                           AS alt_names,
         highway                                       AS highway,
         CASE
             WHEN oneway IN ('yes', '1', 'true') THEN 'yes'
