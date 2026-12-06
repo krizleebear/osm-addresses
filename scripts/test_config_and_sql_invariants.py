@@ -768,6 +768,8 @@ DERIVED_COMPOSITE_REGIONS = frozenset({
     "british-virgin-islands",
     "anguilla",
     "montserrat",
+    "bonaire-sint-eustatius-saba",
+    "saint-pierre-et-miquelon",
 })
 
 
@@ -790,7 +792,7 @@ class TestPipelineMatrixAndReleaseParity(unittest.TestCase):
     def test_full_convert_matrix_has_no_duplicate_regions(self):
         matrix_section = self._full_convert_matrix_section()
         regions = re.findall(r"OSM_REGION:\s*'([^']+)'", matrix_section)
-        self.assertGreaterEqual(len(regions), 220)
+        self.assertGreaterEqual(len(regions), 225)
         self.assertEqual(
             len(regions),
             len(set(regions)),
@@ -800,7 +802,7 @@ class TestPipelineMatrixAndReleaseParity(unittest.TestCase):
     def test_all_pbf_urls_are_canonical_geofabrik_format(self):
         all_urls = set(re.findall(r"https://download\.geofabrik\.de/[^\s'\"]+", self.pipeline))
         pairs = re.findall(r"OSM_REGION:\s*'([^']+)'\s+PBF_URL:\s*'([^']*)'", self.pipeline)
-        self.assertGreaterEqual(len(pairs), 220)
+        self.assertGreaterEqual(len(pairs), 225)
         self.assertEqual(
             all_urls - {u for _, u in pairs if u},
             set(),

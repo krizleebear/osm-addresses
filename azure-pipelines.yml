@@ -430,6 +430,10 @@ stages:
             OSM_REGION: 'spain'
             PBF_URL: 'https://download.geofabrik.de/europe/spain/spain-latest.osm.pbf'
             COUNTRY_CODE: 'ES'
+          svalbard-janmayen:
+            OSM_REGION: 'svalbard-janmayen'
+            PBF_URL: 'https://download.geofabrik.de/europe/norway/svalbard-janmayen/svalbard-janmayen-latest.osm.pbf'
+            COUNTRY_CODE: 'SJ'
           sweden:
             OSM_REGION: 'sweden'
             PBF_URL: 'https://download.geofabrik.de/europe/sweden/sweden-latest.osm.pbf'
@@ -1020,6 +1024,10 @@ stages:
             OSM_REGION: 'turks-and-caicos-islands'
             PBF_URL: ''
             COUNTRY_CODE: 'TC'
+          bonaire-sint-eustatius-saba:
+            OSM_REGION: 'bonaire-sint-eustatius-saba'
+            PBF_URL: ''
+            COUNTRY_CODE: 'BQ'
           nicaragua:
             OSM_REGION: 'nicaragua'
             PBF_URL: 'https://download.geofabrik.de/central-america/nicaragua/nicaragua-latest.osm.pbf'
@@ -1032,6 +1040,14 @@ stages:
             OSM_REGION: 'canada'
             PBF_URL: 'https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf'
             COUNTRY_CODE: 'CA'
+          bermuda:
+            OSM_REGION: 'bermuda'
+            PBF_URL: 'https://download.geofabrik.de/europe/united-kingdom/bermuda/bermuda-latest.osm.pbf'
+            COUNTRY_CODE: 'BM'
+          saint-pierre-et-miquelon:
+            OSM_REGION: 'saint-pierre-et-miquelon'
+            PBF_URL: ''
+            COUNTRY_CODE: 'PM'
           greenland:
             OSM_REGION: 'greenland'
             PBF_URL: 'https://download.geofabrik.de/north-america/greenland/greenland-latest.osm.pbf'
@@ -1072,6 +1088,10 @@ stages:
             OSM_REGION: 'ecuador'
             PBF_URL: 'https://download.geofabrik.de/south-america/ecuador/ecuador-latest.osm.pbf'
             COUNTRY_CODE: 'EC'
+          falklands:
+            OSM_REGION: 'falklands'
+            PBF_URL: 'https://download.geofabrik.de/europe/united-kingdom/falklands/falklands-latest.osm.pbf'
+            COUNTRY_CODE: 'FK'
           guyana:
             OSM_REGION: 'guyana'
             PBF_URL: 'https://download.geofabrik.de/south-america/guyana/guyana-latest.osm.pbf'
@@ -1453,7 +1473,7 @@ stages:
           | **\`geometry\`** | \`GEOMETRY('EPSG:4326')\` | LineString geometry (WGS84 EPSG:4326, Hilbert-sorted) |
 
           ### Download Assets
-          Over 870 GeoParquet datasets covering 220 countries and territories worldwide:
+          Over 890 GeoParquet datasets covering 225 countries and territories worldwide:
           - **\`<CC>_<region>.addresses.parquet\`**: Address points
           - **\`<CC>_<region>.roads.parquet\`**: Drivable road centerlines (partitioned into \`.part<N>.parquet\` where raw size exceeds GitHub's 2 GiB limit)
           - **\`<CC>_<region>.entrances.parquet\`**: Entrance nodes & gates
@@ -1554,6 +1574,7 @@ stages:
             osm-parquet-RS-serbia/**
             osm-parquet-SE-sweden/**
             osm-parquet-SI-slovenia/**
+            osm-parquet-SJ-svalbard-janmayen/**
             osm-parquet-SK-slovakia/**
             osm-parquet-TR-turkey/**
             osm-parquet-UA-ukraine/**
@@ -1562,9 +1583,11 @@ stages:
         north_america:
           REGION_GROUP: 'North America'
           ARTIFACT_PATTERNS: |
+            osm-parquet-BM-bermuda/**
             osm-parquet-CA-canada/**
             osm-parquet-GL-greenland/**
             osm-parquet-MX-mexico/**
+            osm-parquet-PM-saint-pierre-et-miquelon/**
             osm-parquet-PR-puerto-rico/**
             osm-parquet-US-us/**
             osm-parquet-VI-us-virgin-islands/**
@@ -1584,10 +1607,12 @@ stages:
             osm-parquet-AW-aruba/**
             osm-parquet-BB-barbados/**
             osm-parquet-BL-saint-barthelemy/**
+            osm-parquet-BQ-bonaire-sint-eustatius-saba/**
             osm-parquet-CU-cuba/**
             osm-parquet-CW-curacao/**
             osm-parquet-DM-dominica/**
             osm-parquet-EC-ecuador/**
+            osm-parquet-FK-falklands/**
             osm-parquet-GD-grenada/**
             osm-parquet-GT-guatemala/**
             osm-parquet-GY-guyana/**
